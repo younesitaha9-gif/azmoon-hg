@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>پنل آزمون</title><meta name="theme-color" content="#0e2a66">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0e2a66;color:#fff;font-family:system-ui,Tahoma,sans-serif;padding:14px;padding-bottom:80px}
+h1{font-size:20px;margin:0 0 10px;color:#ffd60a}h2{font-size:16px;margin:12px 0 8px;color:#7fe0ff}
+nav{display:flex;gap:6px;margin-bottom:12px}nav button{flex:1;padding:10px 2px;border:0;border-radius:12px;background:#ffffff22;color:#fff;font-size:13px}nav button.on{background:#ffd60a;color:#222;font-weight:bold}
+.box{background:#ffffff14;border-radius:16px;padding:12px;margin-bottom:12px}
+input,select,textarea{width:100%;padding:10px;border-radius:10px;border:0;margin:4px 0;font-size:15px;font-family:inherit}
+textarea{min-height:80px}.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}
+.b{padding:12px;border:0;border-radius:12px;background:#00e6ff;color:#012;font-weight:bold;font-size:15px;width:100%;margin-top:6px}
+.b.y{background:#ffd60a;color:#222}.b.r{background:#ff5b5b;color:#fff}.b.g{background:#ffffff22;color:#fff}
+details{background:#ffffff0d;border-radius:10px;margin:6px 0;padding:6px 10px}summary{padding:6px 0;font-weight:bold}
+label.t{display:block;padding:7px;border-radius:10px;background:#ffffff10;margin:4px 0;font-size:14px}label.t input{width:auto;margin-left:8px}
+.opt{display:block;width:100%;text-align:right;padding:12px;margin:6px 0;border-radius:12px;border:2px solid #ffffff33;background:#ffffff10;color:#fff;font-size:15px}
+.opt.sel{border-color:#ffd60a;background:#ffd60a33}.opt.ok{border-color:#3ddc84;background:#3ddc8433}.opt.bad{border-color:#ff5b5b;background:#ff5b5b33}
+.qt{font-size:17px;line-height:1.9;margin:8px 0}.meta{font-size:12px;opacity:.7}
+#nav{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}#nav button{width:38px;height:38px;border-radius:10px;border:1px solid #fff5;background:#ffffff10;color:#fff}
+#nav button.done{background:#3ddc8455}#nav button.now{border-color:#ffd60a;border-width:2px}
+#timer{position:sticky;top:0;background:#ffd60a;color:#222;text-align:center;font-weight:bold;font-size:20px;padding:6px;border-radius:10px;margin-bottom:8px;z-index:5}
+.big{font-size:42px;font-weight:bold;text-align:center;color:#ffd60a}.small{font-size:12px;opacity:.75}
+.bar{height:10px;border-radius:6px;background:#ffffff22;overflow:hidden}.bar i{display:block;height:100%;background:#3ddc84}
+.ex{background:#00000033;border-radius:10px;padding:10px;margin-top:6px;font-size:14px;line-height:1.8}
+[hidden]{display:none!important}
+</style></head><body>
+<h1>📝 پنل آزمون کنکور</h1>
+<button class="b y" id="inst" style="margin:0 0 10px">📲 نصب برنامه</button>
+<nav><button data-p="setup">آزمون</button><button data-p="bank">بانک سؤال</button><button data-p="hist">نتایج</button><button data-p="log">گزارش کار</button></nav>
+
+<section class="pg" id="setup">
+<div class="box"><div class="small" id="fri"></div>
+<button class="b y" id="kstart">🏆 آزمون جامع کنکوری (۱۵۵ سؤال، ۱۸۰ دقیقه)</button></div>
+<div class="box"><h2>آزمون دلخواه</h2>
+<div class="small">مباحث را تیک بزنید. اگر برای یک درس هیچ مبحثی تیک نخورد، از همهٔ مباحث آن درس سؤال می‌آید.</div>
+<div id="topics"></div>
+<h2>تعداد سؤال هر درس</h2><div id="counts"></div>
+<div class="small">مجموع: <span id="tot">0</span> سؤال</div>
+<div style="margin-top:8px">زمان آزمون (دقیقه)<input id="min" type="number" min="1" value="60"></div>
+<button class="b g" id="saveplan">💾 ذخیرهٔ برنامهٔ هفته</button>
+<button class="b" id="start">▶ شروع آزمون دلخواه</button></div></section>
+
+<section class="pg" id="bank" hidden>
+<div class="box"><h2>افزودن سؤال</h2>
+<div class="row"><select id="fl"></select><select id="ft"></select></div>
+<textarea id="fq" placeholder="متن سؤال"></textarea>
+<input id="o0" placeholder="گزینهٔ ۱"><input id="o1" placeholder="گزینهٔ ۲"><input id="o2" placeholder="گزینهٔ ۳"><input id="o3" placeholder="گزینهٔ ۴">
+<select id="fa"><option value="0">پاسخ صحیح: گزینهٔ ۱</option><option value="1">پاسخ صحیح: گزینهٔ ۲</option><option value="2">پاسخ صحیح: گزینهٔ ۳</option><option value="3">پاسخ صحیح: گزینهٔ ۴</option></select>
+<textarea id="fe" placeholder="پاسخ تشریحی"></textarea>
+<input id="fs" placeholder="منبع (اختیاری)">
+<button class="b" id="addq">➕ افزودن</button></div>
+<div class="box"><h2>وارد/خارج‌کردن</h2>
+<input type="file" id="jf" accept=".json,application/json">
+<textarea id="js" placeholder="یا JSON را اینجا بچسبانید"></textarea>
+<div class="row"><button class="b y" id="imp">وارد کردن</button><button class="b g" id="exp">خروجی گرفتن</button></div></div>
+<div class="box"><h2>سؤال‌های موجود (<span id="nq"></span>)</h2>
+<div class="row"><select id="bfl"></select><input id="bq" placeholder="جستجو"></div><div id="blist"></div></div></section>
+
+<section class="pg" id="exam" hidden><div id="timer"></div><div class="box"><div id="exq"></div></div>
+<div class="row"><button class="b g" id="prev">◀ قبلی</button><button class="b g" id="next">بعدی ▶</button></div>
+<div id="nav"></div><button class="b r" id="fin">🏁 پایان آزمون</button></section>
+
+<section class="pg" id="res" hidden></section>
+
+<section class="pg" id="hist" hidden>
+<div class="box"><h2>روند درصد آزمون‌ها</h2><canvas id="hc" style="width:100%;height:160px"></canvas></div>
+<div class="box" id="hl"></div></section>
+
+<section class="pg" id="log" hidden>
+<div class="box" id="lbanner" hidden></div>
+<div class="box"><h2>گزارش امروز</h2>
+<div class="row"><div>تعداد تست<input id="lt" type="number" min="0" inputmode="numeric"></div><div>ساعت مطالعه<input id="lh" type="number" min="0" step="0.25" inputmode="decimal"></div></div>
+<input id="ln" placeholder="توضیح (اختیاری)">
+<button class="b" id="lsave">💾 ذخیره</button>
+<button class="b y" id="lsms">📩 ارسال پیامک به والدین</button>
+<div class="small" id="lsum" style="margin-top:8px"></div></div>
+<div class="box"><h2>نمودار</h2>
+<div class="row"><button class="b g" data-v="d">روزانه</button><button class="b g" data-v="w">هفتگی</button><button class="b g" data-v="m">ماهانه</button></div>
+<div class="small" style="margin-top:8px">تعداد تست</div><canvas id="c1" style="width:100%;height:160px"></canvas>
+<div class="small">ساعت مطالعه</div><canvas id="c2" style="width:100%;height:160px"></canvas></div>
+<div class="box"><h2>تنظیمات والدین</h2>
+<input id="cn" placeholder="نام شما"><input id="cp1" type="tel" placeholder="شمارهٔ پدر"><input id="cp2" type="tel" placeholder="شمارهٔ مادر">
+<button class="b g" id="csave">ذخیرهٔ تنظیمات</button></div>
+<div class="box"><h2>پشتیبان‌گیری</h2>
+<div class="small">اطلاعات روی همین گوشی است. قبل از پاک‌کردن اطلاعات مرورگر حتماً پشتیبان بگیرید.</div>
+<button class="b g" id="bk">⬇ پشتیبان‌گیری کامل</button>
+<div class="small" style="margin-top:6px">بازیابی از فایل پشتیبان:</div><input type="file" id="rs" accept=".json,application/json"></div></section>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const L=k=>{try{return JSON.parse(localStorage.getItem('az_'+k)||'null')}catch(e){return null}},S=(k,v)=>localStorage.setItem('az_'+k,JSON.stringify(v));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const CUR={"زیست ۱ (دهم)":["دنیای زنده","گوارش و جذب مواد","تبادلات گازی","گردش مواد در بدن","تنظیم اسمزی و دفع مواد زائد","از یاخته تا گیاه","جذب و انتقال مواد در گیاه"],"زیست ۲ (یازدهم)":["تنظیم عصبی","حواس","دستگاه حرکتی","تنظیم شیمیایی","ایمنی","تقسیم یاخته","تولید مثل","تولید مثل نهان‌دانگان","پاسخ گیاهان به محرک‌ها"],"زیست ۳ (دوازدهم)":["مولکول‌های اطلاعاتی","جریان اطلاعات در یاخته","انتقال اطلاعات در نسل‌ها","تغییر در اطلاعات وراثتی","از ماده به انرژی","از انرژی به ماده","فناوری‌های نوین زیستی","رفتارهای جانوران"],"شیمی ۱ (دهم)":["کیهان زادگاه الفبای هستی","رد پای گازها در زندگی","آب، آهنگ زندگی"],"شیمی ۲ (یازدهم)":["قدر هدایای زمینی را بدانیم","در پی غذای سالم","پوشاک، نیازی پایان‌ناپذیر"],"شیمی ۳ (دوازدهم)":["مولکول‌ها در خدمت تندرستی","آسایش و رفاه در سایه شیمی","شیمی جلوه‌ای از هنر، زیبایی و ماندگاری","شیمی، راهی به سوی آینده‌ای روشن‌تر"],"فیزیک ۱ (دهم)":["فیزیک و اندازه‌گیری","ویژگی‌های فیزیکی مواد","کار، انرژی و توان","دما و گرما"],"فیزیک ۲ (یازدهم)":["الکتریسیته ساکن","جریان الکتریکی و مدارهای جریان مستقیم","مغناطیس و القای الکترومغناطیسی"],"فیزیک ۳ (دوازدهم)":["حرکت بر خط راست","دینامیک","نوسان و امواج","آشنایی با فیزیک اتمی و هسته‌ای"],"ریاضی ۱ (دهم)":["مجموعه، الگو و دنباله","مثلثات","توان‌های گویا و عبارت‌های جبری","معادله‌ها و نامعادله‌ها","تابع","شمارش، بدون شمردن","آمار و احتمال"],"ریاضی ۲ (یازدهم)":["هندسه تحلیلی و جبر","هندسه","تابع","مثلثات","توابع نمایی و لگاریتمی","حد و پیوستگی","آمار و احتمال"],"ریاضی ۳ (دوازدهم)":["تابع","مثلثات","حدهای نامتناهی و حد در بی‌نهایت","مشتق","کاربرد مشتق","هندسه","احتمال"],"زمین‌شناسی (یازدهم)":["آفرینش کیهان و تکوین زمین","منابع معدنی و ذخایر انرژی، زیربنای تمدن و توسعه","منابع آب و خاک","زمین‌شناسی و سازه‌های مهندسی","زمین‌شناسی و سلامت","پویایی زمین","زمین‌شناسی ایران"]};
+const SUBJ=['زیست','شیمی','فیزیک','ریاضی','زمین'],SN={'زمین':'زمین‌شناسی'};
+const subj=l=>SUBJ.find(s=>l.startsWith(s))||'';
+const shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+let bank=L('bank')||[],hist=L('hist')||[],cur=L('cur'),plan=L('plan')||{keys:[],cnt:{},min:60},manualMin=!!plan.minSet,tm,dp=null;
+const sb=()=>S('bank',bank);
+function show(id){$$('.pg').forEach(p=>p.hidden=p.id!==id);$$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.p===id));
+ if(id=='setup')rSetup();if(id=='bank')rBank();if(id=='hist')rHist();if(id=='log')rLog();scrollTo(0,0)}
+$$('nav button').forEach(b=>b.onclick=()=>{if(cur&&!$('#exam').hidden&&!confirm('آزمون در جریان است و زمان ادامه دارد. خارج می‌شوید؟'))return;show(b.dataset.p)});
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e});
+addEventListener('appinstalled',()=>$('#inst').hidden=true);
+if(matchMedia('(display-mode: standalone)').matches)$('#inst').hidden=true;
+$('#inst').onclick=()=>{if(dp){dp.prompt();dp=null}else alert('از منوی ⋮ مرورگر گزینهٔ Install app یا افزودن به صفحه اصلی را بزنید.')};
+
+function qsBy(){const o={};SUBJ.forEach(s=>o[s]=[]);bank.forEach(q=>{const s=subj(q.lesson);if(s)o[s].push(q)});return o}
+function avail(){const keys=$$('#topics input:checked').map(i=>i.value),by=qsBy(),o={};
+ SUBJ.forEach(s=>{const sel=keys.filter(k=>subj(k.split('|')[0])===s);o[s]=sel.length?by[s].filter(q=>sel.includes(q.lesson+'|'+q.topic)):by[s]});return o}
+function sugg(){const n=$$('#counts input').reduce((a,i)=>a+(+i.value||0),0);if(!manualMin)$('#min').value=Math.max(1,Math.round(n*180/155));$('#tot').textContent=n}
+function renderCounts(){const av=avail(),old={};$$('#counts input').forEach(i=>old[i.dataset.s]=i.value);
+ $('#counts').innerHTML=SUBJ.map(s=>`<div class="row"><div>${SN[s]||s}</div><input type="number" min="0" max="${av[s].length}" data-s="${s}" value="${old[s]!==undefined?old[s]:(plan.cnt[s]||0)}"><div class="small">موجود: ${av[s].length}</div></div>`).join('');
+ $$('#counts input').forEach(i=>i.oninput=sugg);sugg()}
+function rSetup(){
+ const d=new Date();d.setDate(d.getDate()+((5-d.getDay()+7)%7));
+ $('#fri').textContent='جمعهٔ آزمون: '+d.toLocaleDateString('fa-IR',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+ const cnt={};bank.forEach(q=>{const k=q.lesson+'|'+q.topic;cnt[k]=(cnt[k]||0)+1});
+ $('#topics').innerHTML=Object.entries(CUR).map(([l,cs])=>`<details><summary>${esc(l)} (${cs.reduce((a,c)=>a+(cnt[l+'|'+c]||0),0)} سؤال)</summary>`+cs.map(c=>{const k=l+'|'+c,n=cnt[k]||0;return `<label class="t"><input type="checkbox" value="${esc(k)}" ${plan.keys.includes(k)?'checked':''} ${n?'':'disabled'}>${esc(c)} (${n})</label>`}).join('')+'</details>').join('');
+ $$('#topics input').forEach(i=>i.onchange=renderCounts);
+ if(plan.minSet)$('#min').value=plan.min;
+ renderCounts()}
+$('#min').oninput=()=>{manualMin=true};
+$('#saveplan').onclick=()=>{plan={keys:$$('#topics input:checked').map(i=>i.value),cnt:{},min:+$('#min').value||60,minSet:true};$$('#counts input').forEach(i=>plan.cnt[i.dataset.s]=+i.value||0);manualMin=true;S('plan',plan);alert('برنامه ذخیره شد ✅')};
+function begin(pool,min){cur={qs:pool,ans:{},i:0,start:Date.now(),end:Date.now()+min*60000,min};S('cur',cur);show('exam');rExam();startTimer()}
+$('#start').onclick=()=>{const av=avail();let pool=[];
+ $$('#counts input').forEach(i=>{const n=Math.min(+i.value||0,av[i.dataset.s].length);pool=pool.concat(shuf(av[i.dataset.s]).slice(0,n))});
+ if(!pool.length)return alert('تعداد سؤال حداقل یک درس را مشخص کنید.');
+ begin(pool,Math.max(1,+$('#min').value||30))};
+$('#kstart').onclick=()=>{const by=qsBy();let pool=[];
+ [['زیست',45],['فیزیک',30],['شیمی',35],['ریاضی',30],['زمین',15]].forEach(([s,n])=>{pool=pool.concat(shuf(by[s]).slice(0,n))});
+ if(!pool.length)return alert('بانک سؤال خالی است. اول از تب «بانک سؤال» فایل را وارد کنید.');
+ const min=Math.max(5,Math.round(180*pool.length/155));
+ if(pool.length<155&&!confirm('فقط '+pool.length+' سؤال موجود است. آزمون با '+min+' دقیقه شروع شود؟'))return;
+ begin(pool,min)};
+
+function initSel(){
+ $('#fl').innerHTML=Object.keys(CUR).map(l=>`<option>${esc(l)}</option>`).join('');
+ $('#bfl').innerHTML='<option value="">همهٔ درس‌ها</option>'+Object.keys(CUR).map(l=>`<option>${esc(l)}</option>`).join('');
+ const ft=()=>{$('#ft').innerHTML=(CUR[$('#fl').value]||[]).map(c=>`<option>${esc(c)}</option>`).join('')};
+ $('#fl').onchange=ft;ft();$('#bfl').onchange=rBank;$('#bq').oninput=rBank}
+function rBank(){
+ $('#nq').textContent=bank.length;
+ const fl=$('#bfl').value,tx=$('#bq').value.trim();
+ const m=bank.map((q,i)=>[q,i]).filter(([q])=>(!fl||q.lesson===fl)&&(!tx||q.q.includes(tx)||q.topic.includes(tx)));
+ $('#blist').innerHTML=`<div class="small">${m.length} مورد (حداکثر ۴۰ مورد نمایش داده می‌شود)</div>`+m.slice(0,40).map(([q,i])=>`<div class="ex"><b>${esc(q.lesson)} – ${esc(q.topic)}</b><br>${esc(q.q.slice(0,90))}<button class="b r" data-i="${i}" style="padding:6px">حذف</button></div>`).join('');
+ $$('#blist button').forEach(b=>b.onclick=()=>{if(confirm('حذف شود؟')){bank.splice(+b.dataset.i,1);sb();rBank()}})}
+$('#addq').onclick=()=>{
+ const o=[0,1,2,3].map(i=>$('#o'+i).value.trim()).filter(Boolean);
+ const q={id:Date.now(),lesson:$('#fl').value,topic:$('#ft').value,q:$('#fq').value.trim(),o,a:+$('#fa').value,e:$('#fe').value.trim(),src:$('#fs').value.trim()};
+ if(!q.lesson||!q.topic||!q.q||o.length<2||q.a>=o.length)return alert('درس، مبحث، سؤال و حداقل دو گزینه (با پاسخ معتبر) لازم است.');
+ bank.push(q);sb();['fq','o0','o1','o2','o3','fe'].forEach(i=>$('#'+i).value='');rBank();alert('افزوده شد ✅')};
+function importJSON(txt){try{const a=JSON.parse(txt);if(!Array.isArray(a))throw 0;let n=0,u=0;const mp=new Map(bank.map(y=>[y.q,y]));
+ a.forEach(x=>{if(!(x.lesson&&x.topic&&x.q&&Array.isArray(x.o)&&x.o.length>=2&&Number.isInteger(x.a)&&x.a<x.o.length))return;
+  const ex=mp.get(x.q);
+  if(ex){Object.assign(ex,{lesson:x.lesson,topic:x.topic,o:x.o,a:x.a,e:x.e||ex.e});u++}
+  else{const y={id:Date.now()+n,lesson:x.lesson,topic:x.topic,q:x.q,o:x.o,a:x.a,e:x.e||'',src:x.src||''};bank.push(y);mp.set(y.q,y);n++}});
+ sb();rBank();alert(n+' سؤال جدید اضافه و '+u+' سؤال به‌روزرسانی شد.')}catch(e){alert('فرمت JSON معتبر نیست.')}}
+$('#imp').onclick=()=>importJSON($('#js').value);
+$('#jf').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{importJSON(r.result);e.target.value=''};r.readAsText(f)};
+$('#exp').onclick=()=>{$('#js').value=JSON.stringify(bank,null,1)};
+function bars(id,lab,val,col){const c=$('#'+id),r=devicePixelRatio||1,w=c.clientWidth||300,h=160;c.width=w*r;c.height=h*r;const x=c.getContext('2d');x.scale(r,r);x.clearRect(0,0,w,h);
+ const m=Math.max(...val,1),n=Math.max(val.length,1),bw=w/n;x.font='11px sans-serif';x.textAlign='center';
+ val.forEach((v,i)=>{const bh=(h-40)*Math.max(v,0)/m;x.fillStyle=col;x.fillRect(i*bw+bw*.15,h-20-bh,bw*.7,bh);x.fillStyle='#fff';if(v)x.fillText(Math.round(v*10)/10,i*bw+bw/2,h-24-bh);x.fillStyle='#9bd';x.fillText(lab[i],i*bw+bw/2,h-6)})}
+function rExam(){
+ const q=cur.qs[cur.i];
+ $('#exq').innerHTML=`<div class="meta">سؤال ${cur.i+1} از ${cur.qs.length} · ${esc(q.lesson)} – ${esc(q.topic)}</div><div class="qt">${esc(q.q)}</div>`+q.o.map((o,k)=>`<button class="opt ${cur.ans[cur.i]===k?'sel':''}" data-k="${k}">${k+1}) ${esc(o)}</button>`).join('');
+ $$('#exq .opt').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;if(cur.ans[cur.i]===k)delete cur.ans[cur.i];else cur.ans[cur.i]=k;S('cur',cur);rExam()});
+ $('#nav').innerHTML=cur.qs.map((_,i)=>`<button class="${i===cur.i?'now':''} ${cur.ans[i]!==undefined?'done':''}" data-i="${i}">${i+1}</button>`).join('');
+ $$('#nav button').forEach(b=>b.onclick=()=>{cur.i=+b.dataset.i;S('cur',cur);rExam()})}
+$('#prev').onclick=()=>{if(cur.i>0){cur.i--;rExam()}};
+$('#next').onclick=()=>{if(cur.i<cur.qs.length-1){cur.i++;rExam()}};
+function tick(){if(!cur)return;const l=Math.max(0,Math.floor((cur.end-Date.now())/1000));
+ $('#timer').textContent='⏱ '+String(Math.floor(l/60)).padStart(2,'0')+':'+String(l%60).padStart(2,'0');if(l<=0)finish(true)}
+function startTimer(){clearInterval(tm);tick();tm=setInterval(tick,1000)}
+$('#fin').onclick=()=>finish(false);
+function finish(auto){
+ if(!cur)return;
+ const un=cur.qs.length-Object.keys(cur.ans).length;
+ if(!auto&&!confirm(un?`${un} سؤال بی‌پاسخ است. آزمون پایان یابد؟`:'آزمون پایان یابد؟'))return;
+ clearInterval(tm);
+ let c=0,w=0,b=0;const t={};
+ cur.qs.forEach((q,i)=>{const k=q.lesson+' – '+q.topic;t[k]=t[k]||{c:0,w:0,b:0,n:0};t[k].n++;
+  const a=cur.ans[i];if(a===undefined){b++;t[k].b++}else if(a===q.a){c++;t[k].c++}else{w++;t[k].w++}});
+ const n=cur.qs.length,used=Math.min(cur.min,Math.round((Date.now()-cur.start)/60000));
+ const r={date:new Date().toISOString(),n,c,w,b,pct:Math.round(((c-w/3)/n)*1000)/10,raw:Math.round(c/n*1000)/10,t,qs:cur.qs,ans:cur.ans,used,min:cur.min};
+ hist.unshift(r);S('hist',hist);cur=null;S('cur',null);rRes(r)}
+function feedback(r){
+ const m=[];
+ if(r.pct>=70)m.push('عملکرد عالی بود 👏 همین روند را حفظ کن.');else if(r.pct>=40)m.push('عملکرد متوسط است؛ با مرور مباحث ضعیف می‌توانی خیلی بهتر شوی.');else m.push('این هفته به مرور جدی‌تر مباحث نیاز داری؛ اول مفهوم را بخوان و بعد تست بزن.');
+ const weak=Object.entries(r.t).filter(([k,v])=>v.c/v.n<.5).map(([k])=>k);
+ const strong=Object.entries(r.t).filter(([k,v])=>v.c/v.n>=.8).map(([k])=>k);
+ if(weak.length)m.push('مباحث ضعیف: '+weak.join('، ')+'. پاسخ تشریحی همین سؤال‌ها را دوباره بخوان.');
+ if(strong.length)m.push('مباحث قوی: '+strong.join('، ')+'.');
+ if(r.w>r.c/2)m.push('تعداد غلط‌ها زیاد است و نمرهٔ منفی درصدت را پایین آورده؛ سؤال‌های مطمئن‌نبودنی را نزن.');
+ if(r.b/r.n>.3)m.push('بیش از ۳۰٪ سؤال‌ها را نزده‌ای؛ یا مبحث را کامل نخوانده‌ای یا زمان‌بندی ضعیف است.');
+ if(r.used<r.min*.7)m.push('زود تمام کردی؛ زمان باقی‌مانده را برای مرور پاسخ‌ها استفاده کن.');
+ return m.map(x=>'<p>• '+esc(x)+'</p>').join('')}
+function rRes(r){
+ show('res');
+ const ss={};r.qs.forEach((q,i)=>{const s=subj(q.lesson)||'سایر';ss[s]=ss[s]||{c:0,w:0,b:0,n:0};ss[s].n++;const a=r.ans[i];if(a===undefined)ss[s].b++;else if(a===q.a)ss[s].c++;else ss[s].w++});
+ const subRows=Object.entries(ss).map(([s,v])=>{const p=Math.round((v.c-v.w/3)/v.n*1000)/10;return `<div style="margin:8px 0"><div>${SN[s]||s}: ${v.c} درست، ${v.w} غلط، ${v.b} نزده → ${p}٪</div><div class="bar"><i style="width:${Math.max(p,0)}%"></i></div></div>`}).join('');
+ const rows=Object.entries(r.t).map(([k,v])=>{const p=Math.round(v.c/v.n*100);return `<div style="margin:8px 0"><div>${esc(k)}: ${v.c} درست، ${v.w} غلط، ${v.b} نزده (${p}٪)</div><div class="bar"><i style="width:${p}%"></i></div></div>`}).join('');
+ const rev=r.qs.map((q,i)=>{const a=r.ans[i];return `<div class="box"><div class="meta">سؤال ${i+1} · ${esc(q.lesson)} – ${esc(q.topic)}${q.src?' · '+esc(q.src):''}</div><div class="qt">${esc(q.q)}</div>`+q.o.map((o,k)=>`<div class="opt ${k===q.a?'ok':(a===k?'bad':'')}">${k+1}) ${esc(o)}${k===q.a?' ✅':''}${a===k&&k!==q.a?' ❌ (پاسخ شما)':''}</div>`).join('')+(a===undefined?'<div class="small">بی‌پاسخ</div>':'')+`<div class="ex">📖 پاسخ تشریحی: ${q.e?esc(q.e):'ثبت نشده'}</div></div>`}).join('');
+ $('#res').innerHTML=`<div class="box"><div class="small">${new Date(r.date).toLocaleString('fa-IR')} · زمان مصرفی ${r.used} از ${r.min} دقیقه</div>
+ <div class="big">${r.pct}٪</div><div class="small" style="text-align:center">درصد با نمرهٔ منفی (هر غلط = ⅓ درست) · بدون منفی: ${r.raw}٪</div>
+ <p>✅ ${r.c} درست · ❌ ${r.w} غلط · ⚪ ${r.b} نزده · از ${r.n}</p></div>
+ <div class="box"><h2>درصد هر درس</h2>${subRows}</div>
+ <div class="box"><h2>درصد هر مبحث</h2>${rows}</div><div class="box"><h2>بازخورد</h2>${feedback(r)}</div>
+ <button class="b g" onclick="smsExam(${hist.indexOf(r)})">📩 ارسال نتیجه به والدین</button>
+ <h2>مرور و پاسخ تشریحی</h2>${rev}
+ <button class="b y" onclick="show('setup')">بازگشت</button>`}
+function rHist(){
+ const h=hist.slice(0,10).reverse();
+ bars('hc',h.map(r=>new Date(r.date).toLocaleDateString('fa-IR',{month:'numeric',day:'numeric'})),h.map(r=>Math.max(r.pct,0)),'#3ddc84');
+ $('#hl').innerHTML=hist.length?hist.map((r,i)=>`<button class="b g" data-i="${i}">${new Date(r.date).toLocaleDateString('fa-IR')} · ${r.pct}٪ · ${r.c}/${r.n}</button>`).join(''):'هنوز آزمونی نداده‌اید.';
+ $$('#hl button').forEach(b=>b.onclick=()=>rRes(hist[+b.dataset.i]))}
+let logs=L('logs')||{},cfg=L('cfg')||{name:'',p1:'',p2:''},lv='d';
+function dk(d){const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')}
+const tk=()=>dk(new Date()),ent=k=>logs[k]||{t:0,h:0},r1=x=>Math.round(x*10)/10;
+function weekStart(d){const x=new Date(d);x.setHours(12,0,0,0);x.setDate(x.getDate()-((x.getDay()+1)%7));return x}
+function jm(d){const p=new Intl.DateTimeFormat('fa-IR-u-nu-latn',{year:'numeric',month:'numeric'}).formatToParts(d);const g=t=>+p.find(x=>x.type==t).value;return g('year')*100+g('month')}
+function series(){
+ const now=new Date();now.setHours(12,0,0,0);const lab=[],t=[],h=[];
+ if(lv=='d'){for(let i=13;i>=0;i--){const d=new Date(now);d.setDate(d.getDate()-i);const e=ent(dk(d));lab.push(d.toLocaleDateString('fa-IR',{day:'numeric'}));t.push(e.t||0);h.push(e.h||0)}}
+ else if(lv=='w'){const ws=weekStart(now);for(let i=7;i>=0;i--){const s=new Date(ws);s.setDate(s.getDate()-7*i);let a=0,b=0;for(let j=0;j<7;j++){const d=new Date(s);d.setDate(d.getDate()+j);const e=ent(dk(d));a+=e.t||0;b+=e.h||0}lab.push(s.toLocaleDateString('fa-IR',{month:'numeric',day:'numeric'}));t.push(a);h.push(b)}}
+ else{const ms=[],seen=new Set();for(let i=0;i<400&&ms.length<6;i+=10){const d=new Date(now);d.setDate(d.getDate()-i);const k=jm(d);if(!seen.has(k)){seen.add(k);ms.unshift({k,d})}}
+  ms.forEach(m=>{let a=0,b=0;Object.keys(logs).forEach(k=>{if(jm(new Date(k+'T12:00:00'))==m.k){a+=logs[k].t||0;b+=logs[k].h||0}});lab.push(m.d.toLocaleDateString('fa-IR',{month:'long'}));t.push(a);h.push(b)})}
+ return {lab,t,h}}
+function charts(){const s=series();bars('c1',s.lab,s.t,'#00e6ff');bars('c2',s.lab,s.h,'#ffd60a')}
+function weekSum(){const k=tk();let a=0,b=0;for(let d=weekStart(new Date());dk(d)<=k;d.setDate(d.getDate()+1)){const x=ent(dk(d));a+=x.t||0;b+=x.h||0}return [a,r1(b)]}
+function repText(){const e=ent(tk()),w=weekSum();return `گزارش ${cfg.name||'فرزندتان'} - ${new Date().toLocaleDateString('fa-IR')}\nامروز: ${e.t||0} تست، ${e.h||0} ساعت مطالعه\nمجموع این هفته: ${w[0]} تست، ${w[1]} ساعت`}
+function sendSms(text){const n=[cfg.p1,cfg.p2].filter(Boolean);if(!n.length)return alert('اول شمارهٔ والدین را در تب «گزارش کار» ذخیره کنید.');location.href='sms:'+n.join(',')+'?body='+encodeURIComponent(text)}
+function saveToday(){const k=tk(),o=logs[k]||{};logs[k]={...o,t:+$('#lt').value||0,h:+$('#lh').value||0,n:$('#ln').value.trim()};S('logs',logs)}
+function rLog(){
+ const k=tk(),e=ent(k);$('#lt').value=e.t||'';$('#lh').value=e.h||'';$('#ln').value=e.n||'';
+ $('#cn').value=cfg.name;$('#cp1').value=cfg.p1;$('#cp2').value=cfg.p2;
+ const b=$('#lbanner');b.hidden=!(new Date().getHours()>=20&&!e.sent);b.textContent='⏰ گزارش امروز هنوز برای والدین ارسال نشده است.';
+ const w=weekSum();$('#lsum').textContent=`این هفته: ${w[0]} تست، ${w[1]} ساعت`;
+ $$('#log [data-v]').forEach(x=>x.style.outline=x.dataset.v==lv?'2px solid #ffd60a':'none');charts()}
+$('#lsave').onclick=()=>{saveToday();rLog();alert('ذخیره شد ✅')};
+$('#lsms').onclick=()=>{saveToday();logs[tk()].sent=true;S('logs',logs);sendSms(repText())};
+$('#csave').onclick=()=>{cfg={name:$('#cn').value.trim(),p1:$('#cp1').value.trim(),p2:$('#cp2').value.trim()};S('cfg',cfg);alert('ذخیره شد ✅')};
+$$('#log [data-v]').forEach(b=>b.onclick=()=>{lv=b.dataset.v;rLog()});
+function smsExam(i){const r=hist[i];if(!r)return;const weak=Object.entries(r.t).filter(([k,v])=>v.c/v.n<.5).map(([k])=>k).slice(0,3).join('، ');
+ sendSms(`نتیجهٔ آزمون ${cfg.name||'فرزندتان'} - ${new Date(r.date).toLocaleDateString('fa-IR')}\nدرصد: ${r.pct}٪ (${r.c} درست، ${r.w} غلط، ${r.b} نزده از ${r.n})`+(weak?`\nمباحث ضعیف: ${weak}`:''))}
+$('#bk').onclick=()=>{const d={bank,hist,logs,cfg,plan};const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(d)],{type:'application/json'}));a.download='azmoon-backup-'+tk()+'.json';a.click()};
+$('#rs').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);['bank','hist','logs','cfg','plan'].forEach(k=>{if(d[k])S(k,d[k])});alert('بازیابی شد. صفحه دوباره بارگذاری می‌شود.');location.reload()}catch(x){alert('فایل معتبر نیست.')}};r.readAsText(f)};
+
+initSel();
+if(cur){show('exam');if(Date.now()>=cur.end)finish(true);else{rExam();startTimer()}}else show('setup');
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>
