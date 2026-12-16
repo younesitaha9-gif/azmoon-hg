@@ -24,11 +24,36 @@ label.t{display:block;padding:7px;border-radius:10px;background:#ffffff10;margin
 .bar{height:10px;border-radius:6px;background:#ffffff22;overflow:hidden}.bar i{display:block;height:100%;background:#3ddc84}
 .ex{background:#00000033;border-radius:10px;padding:10px;margin-top:6px;font-size:14px;line-height:1.8}
 [hidden]{display:none!important}
-</style></head><body>
-<h1>📝 پنل آزمون کنکور</h1>
+</style><style>
+body{background:#f5f6f8;color:#222}h1{color:#2b3440}h2{color:#3d4a5a}
+nav button{background:#e9ecf0;color:#333}nav button.on{background:#2f3b4a;color:#fff}
+.box{background:#fff;border:1px solid #e1e5ea}
+input,select,textarea{background:#fff;border:1px solid #cfd5dc;color:#222}
+.b{background:#e9ecf0;color:#222;border:1px solid #d3d8de}.b.y{background:#2f3b4a;color:#fff;border-color:#2f3b4a}
+.b.r{background:#f2e6e6;color:#7a2e2e;border-color:#e3cccc}.b.g{background:#fff;color:#333}
+details{background:#f0f2f5}label.t{background:#f0f2f5}
+.opt{background:#fff;color:#222;border-color:#d3d8de}.opt.sel{background:#e8edf3;border-color:#5b6b7d}
+.opt.ok{background:#e7f1ea;border-color:#6f8f78}.opt.bad{background:#f4e6e6;border-color:#b07a7a}
+#nav button{background:#fff;color:#333;border-color:#cfd5dc}#nav button.done{background:#dfe8e2}#nav button.now{border-color:#2f3b4a}
+#timer{background:#2f3b4a;color:#fff}.big{color:#2f3b4a}.bar{background:#e3e7ec}.bar i{background:#6f8f78}
+.ex{background:#f0f2f5;color:#222}.small,.meta{color:#667}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.brand{display:flex;align-items:center;gap:10px}.brand img{width:40px;height:40px;border-radius:10px}
+#auth,#gate{position:fixed;inset:0;background:#f5f6f8;z-index:50;display:flex;align-items:center;justify-content:center;padding:16px}
+#auth .box,#gate .box{width:100%;max-width:380px}
+body:not(.locked) #auth{display:none}
+body.locked>*:not(#auth){display:none!important}
+</style></head><body class="locked">
+<div class="top"><div class="brand"><img id="lg" src="icon-192.png" alt=""><h1 id="appname" style="margin:0">پنل آزمون کنکور</h1></div><div class="small"><span id="who"></span> <button id="logout" class="b g" style="width:auto;padding:4px 10px;margin:0">خروج</button></div></div>
 <button class="b y" id="inst" style="margin:0 0 10px">📲 نصب برنامه</button>
-<nav><button data-p="setup">آزمون</button><button data-p="bank">بانک سؤال</button><button data-p="hist">نتایج</button><button data-p="log">گزارش کار</button></nav>
+<nav><button data-p="setup">آزمون</button><button data-p="bank" id="navadm">مدیریت</button><button data-p="hist">نتایج</button><button data-p="log">گزارش کار</button></nav>
 
+<div id="auth"><div class="box"><h2 id="atitle">ورود به برنامه</h2>
+<div class="row"><button class="b g" id="atab1">ورود</button><button class="b g" id="atab2">ساخت حساب</button></div>
+<input id="au" placeholder="نام کاربری" autocomplete="username"><input id="ap" type="password" placeholder="رمز عبور" autocomplete="current-password">
+<div class="small" id="amsg"></div><button class="b y" id="abtn">ورود</button></div></div>
+<div id="gate" hidden><div class="box"><h2>ورود به بخش مدیریت</h2><input id="gp" type="password" placeholder="رمز مدیر"><div class="small" id="gmsg"></div>
+<button class="b y" id="gok">تأیید</button><button class="b g" id="gno">انصراف</button></div></div>
 <section class="pg" id="setup">
 <div class="box"><div class="small" id="fri"></div>
 <button class="b y" id="kstart">🏆 آزمون جامع کنکوری (۱۵۵ سؤال، ۱۸۰ دقیقه)</button></div>
@@ -42,13 +67,19 @@ label.t{display:block;padding:7px;border-radius:10px;background:#ffffff10;margin
 <button class="b" id="start">▶ شروع آزمون دلخواه</button></div></section>
 
 <section class="pg" id="bank" hidden>
+<div class="box"><h2>تنظیمات برنامه</h2><input id="an" placeholder="نام برنامه">
+<div class="small">عکس آیکون (مربع بهتر است):</div><input type="file" id="ai" accept="image/*">
+<button class="b y" id="asave">ذخیرهٔ نام و آیکون</button>
+<button class="b g" id="adl">⬇ دانلود آیکون‌ها برای جایگزینی دائمی در مخزن</button>
+<button class="b g" id="areset">بازگشت به پیش‌فرض</button></div>
+<div class="box"><h2>کاربران</h2><div id="ul"></div></div>
 <div class="box"><h2>افزودن سؤال</h2>
 <div class="row"><select id="fl"></select><select id="ft"></select></div>
 <textarea id="fq" placeholder="متن سؤال"></textarea>
 <input id="o0" placeholder="گزینهٔ ۱"><input id="o1" placeholder="گزینهٔ ۲"><input id="o2" placeholder="گزینهٔ ۳"><input id="o3" placeholder="گزینهٔ ۴">
 <select id="fa"><option value="0">پاسخ صحیح: گزینهٔ ۱</option><option value="1">پاسخ صحیح: گزینهٔ ۲</option><option value="2">پاسخ صحیح: گزینهٔ ۳</option><option value="3">پاسخ صحیح: گزینهٔ ۴</option></select>
 <textarea id="fe" placeholder="پاسخ تشریحی"></textarea>
-<input id="fs" placeholder="منبع (اختیاری)">
+<input id="fs" placeholder="منبع (اختیاری)"><input id="fk" placeholder="اگر سؤال کنکوری است: سال (مثلاً ۱۴۰۱) تا ⭐ بخورد">
 <button class="b" id="addq">➕ افزودن</button></div>
 <div class="box"><h2>وارد/خارج‌کردن</h2>
 <input type="file" id="jf" accept=".json,application/json">
@@ -88,7 +119,10 @@ label.t{display:block;padding:7px;border-radius:10px;background:#ffffff10;margin
 <div class="small" style="margin-top:6px">بازیابی از فایل پشتیبان:</div><input type="file" id="rs" accept=".json,application/json"></div></section>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const L=k=>{try{return JSON.parse(localStorage.getItem('az_'+k)||'null')}catch(e){return null}},S=(k,v)=>localStorage.setItem('az_'+k,JSON.stringify(v));
+const SHARED=['bank','users','session','app'];let USER=localStorage.getItem('az_session')||'';
+function isAdminUser(){try{const u=JSON.parse(localStorage.getItem('az_users')||'{}');return !!(u[USER]&&u[USER].admin)}catch(e){return false}}
+const pk=k=>SHARED.includes(k)?'az_'+k:'az_'+USER+'_'+k;
+const L=k=>{try{let v=localStorage.getItem(pk(k));if(v===null&&!SHARED.includes(k)&&isAdminUser())v=localStorage.getItem('az_'+k);return JSON.parse(v||'null')}catch(e){return null}},S=(k,v)=>localStorage.setItem(pk(k),JSON.stringify(v));
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const CUR={"زیست ۱ (دهم)":["دنیای زنده","گوارش و جذب مواد","تبادلات گازی","گردش مواد در بدن","تنظیم اسمزی و دفع مواد زائد","از یاخته تا گیاه","جذب و انتقال مواد در گیاه"],"زیست ۲ (یازدهم)":["تنظیم عصبی","حواس","دستگاه حرکتی","تنظیم شیمیایی","ایمنی","تقسیم یاخته","تولید مثل","تولید مثل نهان‌دانگان","پاسخ گیاهان به محرک‌ها"],"زیست ۳ (دوازدهم)":["مولکول‌های اطلاعاتی","جریان اطلاعات در یاخته","انتقال اطلاعات در نسل‌ها","تغییر در اطلاعات وراثتی","از ماده به انرژی","از انرژی به ماده","فناوری‌های نوین زیستی","رفتارهای جانوران"],"شیمی ۱ (دهم)":["کیهان زادگاه الفبای هستی","رد پای گازها در زندگی","آب، آهنگ زندگی"],"شیمی ۲ (یازدهم)":["قدر هدایای زمینی را بدانیم","در پی غذای سالم","پوشاک، نیازی پایان‌ناپذیر"],"شیمی ۳ (دوازدهم)":["مولکول‌ها در خدمت تندرستی","آسایش و رفاه در سایه شیمی","شیمی جلوه‌ای از هنر، زیبایی و ماندگاری","شیمی، راهی به سوی آینده‌ای روشن‌تر"],"فیزیک ۱ (دهم)":["فیزیک و اندازه‌گیری","ویژگی‌های فیزیکی مواد","کار، انرژی و توان","دما و گرما"],"فیزیک ۲ (یازدهم)":["الکتریسیته ساکن","جریان الکتریکی و مدارهای جریان مستقیم","مغناطیس و القای الکترومغناطیسی"],"فیزیک ۳ (دوازدهم)":["حرکت بر خط راست","دینامیک","نوسان و امواج","آشنایی با فیزیک اتمی و هسته‌ای"],"ریاضی ۱ (دهم)":["مجموعه، الگو و دنباله","مثلثات","توان‌های گویا و عبارت‌های جبری","معادله‌ها و نامعادله‌ها","تابع","شمارش، بدون شمردن","آمار و احتمال"],"ریاضی ۲ (یازدهم)":["هندسه تحلیلی و جبر","هندسه","تابع","مثلثات","توابع نمایی و لگاریتمی","حد و پیوستگی","آمار و احتمال"],"ریاضی ۳ (دوازدهم)":["تابع","مثلثات","حدهای نامتناهی و حد در بی‌نهایت","مشتق","کاربرد مشتق","هندسه","احتمال"],"زمین‌شناسی (یازدهم)":["آفرینش کیهان و تکوین زمین","منابع معدنی و ذخایر انرژی، زیربنای تمدن و توسعه","منابع آب و خاک","زمین‌شناسی و سازه‌های مهندسی","زمین‌شناسی و سلامت","پویایی زمین","زمین‌شناسی ایران"]};
 const SUBJ=['زیست','شیمی','فیزیک','ریاضی','زمین'],SN={'زمین':'زمین‌شناسی'};
@@ -161,7 +195,7 @@ $('#delauto').onclick=()=>{const f=q=>(q.src||'').startsWith('تولید برن�
 $('#exp').onclick=()=>{$('#js').value=JSON.stringify(bank,null,1)};
 function bars(id,lab,val,col){const c=$('#'+id),r=devicePixelRatio||1,w=c.clientWidth||300,h=160;c.width=w*r;c.height=h*r;const x=c.getContext('2d');x.scale(r,r);x.clearRect(0,0,w,h);
  const m=Math.max(...val,1),n=Math.max(val.length,1),bw=w/n;x.font='11px sans-serif';x.textAlign='center';
- val.forEach((v,i)=>{const bh=(h-40)*Math.max(v,0)/m;x.fillStyle=col;x.fillRect(i*bw+bw*.15,h-20-bh,bw*.7,bh);x.fillStyle='#fff';if(v)x.fillText(Math.round(v*10)/10,i*bw+bw/2,h-24-bh);x.fillStyle='#9bd';x.fillText(lab[i],i*bw+bw/2,h-6)})}
+ val.forEach((v,i)=>{const bh=(h-40)*Math.max(v,0)/m;x.fillStyle=col;x.fillRect(i*bw+bw*.15,h-20-bh,bw*.7,bh);x.fillStyle='#333';if(v)x.fillText(Math.round(v*10)/10,i*bw+bw/2,h-24-bh);x.fillStyle='#667';x.fillText(lab[i],i*bw+bw/2,h-6)})}
 function rExam(){
  const q=cur.qs[cur.i];
  $('#exq').innerHTML=`<div class="meta">سؤال ${cur.i+1} از ${cur.qs.length} · ${esc(q.lesson)} – ${esc(q.topic)}</div><div class="qt">${esc(q.q)}</div>`+q.o.map((o,k)=>`<button class="opt ${cur.ans[cur.i]===k?'sel':''}" data-k="${k}">${k+1}) ${esc(o)}</button>`).join('');
@@ -212,7 +246,7 @@ function rRes(r){
  <button class="b y" onclick="show('setup')">بازگشت</button>`}
 function rHist(){
  const h=hist.slice(0,10).reverse();
- bars('hc',h.map(r=>new Date(r.date).toLocaleDateString('fa-IR',{month:'numeric',day:'numeric'})),h.map(r=>Math.max(r.pct,0)),'#3ddc84');
+ bars('hc',h.map(r=>new Date(r.date).toLocaleDateString('fa-IR',{month:'numeric',day:'numeric'})),h.map(r=>Math.max(r.pct,0)),'#6f8f78');
  $('#hl').innerHTML=hist.length?hist.map((r,i)=>`<button class="b g" data-i="${i}">${new Date(r.date).toLocaleDateString('fa-IR')} · ${r.pct}٪ · ${r.c}/${r.n}</button>`).join(''):'هنوز آزمونی نداده‌اید.';
  $$('#hl button').forEach(b=>b.onclick=()=>rRes(hist[+b.dataset.i]))}
 let logs=L('logs')||{},cfg=L('cfg')||{name:'',p1:'',p2:''},lv='d';
@@ -227,7 +261,7 @@ function series(){
  else{const ms=[],seen=new Set();for(let i=0;i<400&&ms.length<6;i+=10){const d=new Date(now);d.setDate(d.getDate()-i);const k=jm(d);if(!seen.has(k)){seen.add(k);ms.unshift({k,d})}}
   ms.forEach(m=>{let a=0,b=0;Object.keys(logs).forEach(k=>{if(jm(new Date(k+'T12:00:00'))==m.k){a+=logs[k].t||0;b+=logs[k].h||0}});lab.push(m.d.toLocaleDateString('fa-IR',{month:'long'}));t.push(a);h.push(b)})}
  return {lab,t,h}}
-function charts(){const s=series();bars('c1',s.lab,s.t,'#00e6ff');bars('c2',s.lab,s.h,'#ffd60a')}
+function charts(){const s=series();bars('c1',s.lab,s.t,'#5b7a99');bars('c2',s.lab,s.h,'#8a97a6')}
 function weekSum(){const k=tk();let a=0,b=0;for(let d=weekStart(new Date());dk(d)<=k;d.setDate(d.getDate()+1)){const x=ent(dk(d));a+=x.t||0;b+=x.h||0}return [a,r1(b)]}
 function repText(){const e=ent(tk()),w=weekSum();return `گزارش ${cfg.name||'فرزندتان'} - ${new Date().toLocaleDateString('fa-IR')}\nامروز: ${e.t||0} تست، ${e.h||0} ساعت مطالعه\nمجموع این هفته: ${w[0]} تست، ${w[1]} ساعت`}
 function sendSms(text){const n=[cfg.p1,cfg.p2].filter(Boolean);if(!n.length)return alert('اول شمارهٔ والدین را در تب «گزارش کار» ذخیره کنید.');location.href='sms:'+n.join(',')+'?body='+encodeURIComponent(text)}
@@ -237,7 +271,7 @@ function rLog(){
  $('#cn').value=cfg.name;$('#cp1').value=cfg.p1;$('#cp2').value=cfg.p2;
  const b=$('#lbanner');b.hidden=!(new Date().getHours()>=20&&!e.sent);b.textContent='⏰ گزارش امروز هنوز برای والدین ارسال نشده است.';
  const w=weekSum();$('#lsum').textContent=`این هفته: ${w[0]} تست، ${w[1]} ساعت`;
- $$('#log [data-v]').forEach(x=>x.style.outline=x.dataset.v==lv?'2px solid #ffd60a':'none');charts()}
+ $$('#log [data-v]').forEach(x=>x.style.outline=x.dataset.v==lv?'2px solid #2f3b4a':'none');charts()}
 $('#lsave').onclick=()=>{saveToday();rLog();alert('ذخیره شد ✅')};
 $('#lsms').onclick=()=>{saveToday();logs[tk()].sent=true;S('logs',logs);sendSms(repText())};
 $('#csave').onclick=()=>{cfg={name:$('#cn').value.trim(),p1:$('#cp1').value.trim(),p2:$('#cp2').value.trim()};S('cfg',cfg);alert('ذخیره شد ✅')};
@@ -247,6 +281,71 @@ function smsExam(i){const r=hist[i];if(!r)return;const weak=Object.entries(r.t).
 $('#bk').onclick=()=>{const d={bank,hist,logs,cfg,plan};const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(d)],{type:'application/json'}));a.download='azmoon-backup-'+tk()+'.json';a.click()};
 $('#rs').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);['bank','hist','logs','cfg','plan'].forEach(k=>{if(d[k])S(k,d[k])});alert('بازیابی شد. صفحه دوباره بارگذاری می‌شود.');location.reload()}catch(x){alert('فایل معتبر نیست.')}};r.readAsText(f)};
 
+
+const enc=new TextEncoder();
+async function hp(pw,salt){const h=await crypto.subtle.digest('SHA-256',enc.encode(salt+':'+pw));return [...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join('')}
+const getU=()=>L('users')||{};
+let adminOK=false,authMode='login',showList=false,editIdx=null,gcb=null,app=L('app')||{name:'',icon192:'',icon512:''};
+function setAuthMode(m){authMode=m;$('#atab1').style.outline=m=='login'?'2px solid #2f3b4a':'none';$('#atab2').style.outline=m=='reg'?'2px solid #2f3b4a':'none';$('#abtn').textContent=m=='login'?'ورود':'ساخت حساب'}
+$('#atab1').onclick=()=>setAuthMode('login');$('#atab2').onclick=()=>setAuthMode('reg');
+function authInit(){
+ const us=getU(),has=Object.keys(us).length>0;
+ if(USER&&us[USER]){document.body.classList.remove('locked');$('#who').textContent=USER+(us[USER].admin?' (مدیر)':'');$('#navadm').hidden=!us[USER].admin;return true}
+ localStorage.removeItem('az_session');USER='';
+ if(!has){setAuthMode('reg');$('#atab1').hidden=true;$('#atitle').textContent='ساخت حساب مدیر';$('#amsg').textContent='اولین حساب ساخته‌شده، حساب مدیر برنامه است.'}else setAuthMode('login');
+ return false}
+$('#abtn').onclick=async()=>{
+ const n=$('#au').value.trim().toLowerCase(),p=$('#ap').value,us=getU(),msg=$('#amsg');
+ if(n.length<3||p.length<4){msg.textContent='نام کاربری حداقل ۳ و رمز حداقل ۴ نویسه باشد.';return}
+ if(authMode=='reg'){
+  if(us[n]){msg.textContent='این نام کاربری قبلاً ساخته شده است.';return}
+  const salt=crypto.getRandomValues(new Uint8Array(8)).join('');
+  us[n]={salt,hash:await hp(p,salt),admin:Object.keys(us).length==0};S('users',us);
+  localStorage.setItem('az_session',n);location.reload()
+ }else{
+  const u=us[n];if(!u||await hp(p,u.salt)!==u.hash){msg.textContent='نام کاربری یا رمز اشتباه است.';return}
+  localStorage.setItem('az_session',n);location.reload()}};
+$('#logout').onclick=()=>{localStorage.removeItem('az_session');location.reload()};
+function askAdmin(cb){$('#gate').hidden=false;$('#gp').value='';$('#gmsg').textContent='';gcb=cb;$('#gp').focus()}
+$('#gok').onclick=async()=>{const u=getU()[USER];if(u&&u.admin&&await hp($('#gp').value,u.salt)===u.hash){$('#gate').hidden=true;adminOK=true;if(gcb)gcb()}else $('#gmsg').textContent='رمز نادرست است.'};
+$('#gno').onclick=()=>{$('#gate').hidden=true};
+function show(id){
+ if(id=='bank'&&!adminOK){askAdmin(()=>show('bank'));return}
+ if(id!='bank'){adminOK=false;showList=false}
+ $$('.pg').forEach(p=>p.hidden=p.id!==id);$$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.p===id));
+ if(id=='setup')rSetup();if(id=='bank')rBank();if(id=='hist')rHist();if(id=='log')rLog();scrollTo(0,0)}
+function startEdit(i){const q=bank[i];editIdx=i;$('#fl').value=q.lesson;$('#fl').dispatchEvent(new Event('change'));$('#ft').value=q.topic;
+ $('#fq').value=q.q;[0,1,2,3].forEach(k=>$('#o'+k).value=q.o[k]||'');$('#fa').value=q.a;$('#fe').value=q.e||'';$('#fs').value=q.src||'';$('#fk').value=q.k||'';
+ $('#addq').textContent='💾 ذخیرهٔ ویرایش';scrollTo(0,0)}
+function rBank(){
+ $('#nq').textContent=bank.length;
+ const fl=$('#bfl').value,tx=$('#bq').value.trim(),box=$('#blist');
+ if(!showList&&!tx&&!fl){box.innerHTML='<div class="small">فهرست پنهان است. جستجو کنید، درس را انتخاب کنید یا دکمهٔ زیر را بزنید.</div><button class="b g" id="showl">👁 نمایش فهرست</button>';$('#showl').onclick=()=>{showList=true;rBank()}}
+ else{const m=bank.map((q,i)=>[q,i]).filter(([q])=>(!fl||q.lesson===fl)&&(!tx||q.q.includes(tx)||q.topic.includes(tx)));
+  box.innerHTML=`<div class="small">${m.length} مورد (حداکثر ۴۰ مورد نمایش داده می‌شود)</div>`+m.slice(0,40).map(([q,i])=>`<div class="ex"><b>${q.k?'⭐ ':''}${esc(q.lesson)} – ${esc(q.topic)}</b><br>${esc(q.q.slice(0,90))}<div class="row"><button class="b g" data-e="${i}" style="padding:6px">ویرایش</button><button class="b r" data-d="${i}" style="padding:6px">حذف</button></div></div>`).join('');
+  $$('#blist [data-e]').forEach(b=>b.onclick=()=>startEdit(+b.dataset.e));
+  $$('#blist [data-d]').forEach(b=>b.onclick=()=>{if(confirm('حذف شود؟')){bank.splice(+b.dataset.d,1);sb();rBank()}})}
+ $('#an').value=app.name||'';
+ const us=getU();$('#ul').innerHTML=Object.keys(us).map(n=>`<div class="ex">${esc(n)} ${us[n].admin?'(مدیر)':''} ${n!==USER?`<button class="b r" data-u="${esc(n)}" style="padding:6px">حذف کاربر</button>`:''}</div>`).join('');
+ $$('#ul [data-u]').forEach(b=>b.onclick=()=>{const n=b.dataset.u;if(!confirm('کاربر '+n+' و اطلاعاتش حذف شود؟'))return;const u=getU();delete u[n];S('users',u);Object.keys(localStorage).filter(k=>k.startsWith('az_'+n+'_')).forEach(k=>localStorage.removeItem(k));rBank()})}
+$('#addq').onclick=()=>{
+ const o=[0,1,2,3].map(i=>$('#o'+i).value.trim()).filter(Boolean);
+ const q={id:Date.now(),lesson:$('#fl').value,topic:$('#ft').value,q:$('#fq').value.trim(),o,a:+$('#fa').value,e:$('#fe').value.trim(),src:$('#fs').value.trim(),k:$('#fk').value.trim()};
+ if(!q.lesson||!q.topic||!q.q||o.length<2||q.a>=o.length)return alert('درس، مبحث، سؤال و حداقل دو گزینه (با پاسخ معتبر) لازم است.');
+ if(editIdx!==null){q.id=bank[editIdx].id;bank[editIdx]=q;editIdx=null;$('#addq').textContent='➕ افزودن'}else bank.push(q);
+ sb();['fq','o0','o1','o2','o3','fe','fk'].forEach(i=>$('#'+i).value='');rBank();alert('ذخیره شد ✅')};
+function applyApp(){
+ if(app.name){document.title=app.name;$('#appname').textContent=app.name}
+ if(app.icon192){$('#lg').src=app.icon192;$$('link[rel=icon],link[rel=apple-touch-icon]').forEach(l=>l.href=app.icon192)}
+ if(app.name||app.icon192){const base=location.href.replace(/[^\/]*$/,'');
+  const m={name:app.name||'پنل آزمون',short_name:(app.name||'آزمون').slice(0,12),id:base,start_url:base,scope:base,display:'standalone',lang:'fa',dir:'rtl',background_color:'#f5f6f8',theme_color:'#f5f6f8',icons:[{src:app.icon192||base+'icon-192.png',sizes:'192x192',type:'image/png',purpose:'any'},{src:app.icon512||base+'icon-512.png',sizes:'512x512',type:'image/png',purpose:'any'}]};
+  document.querySelector('link[rel=manifest]').href=URL.createObjectURL(new Blob([JSON.stringify(m)],{type:'application/manifest+json'}))}}
+function iconFromFile(f,cb){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const mk=n=>{const c=document.createElement('canvas');c.width=c.height=n;const x=c.getContext('2d'),s=Math.min(im.width,im.height);x.drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,n,n);return c.toDataURL('image/png')};cb(mk(192),mk(512))};im.src=r.result};r.readAsDataURL(f)}
+$('#asave').onclick=()=>{app.name=$('#an').value.trim();const f=$('#ai').files[0];
+ if(f)iconFromFile(f,(a,b)=>{app.icon192=a;app.icon512=b;S('app',app);applyApp();alert('ذخیره شد ✅')});else{S('app',app);applyApp();alert('ذخیره شد ✅')}};
+$('#adl').onclick=()=>{if(!app.icon512)return alert('اول یک عکس آیکون را ذخیره کنید.');[['icon-192.png',app.icon192],['icon-512.png',app.icon512]].forEach(([n,d],i)=>setTimeout(()=>{const a=document.createElement('a');a.href=d;a.download=n;a.click()},i*600))};
+$('#areset').onclick=()=>{if(confirm('نام و آیکون به حالت پیش‌فرض برگردد؟')){app={name:'',icon192:'',icon512:''};S('app',app);location.reload()}};
+authInit();applyApp();
 initSel();
 if(cur){show('exam');if(Date.now()>=cur.end)finish(true);else{rExam();startTimer()}}else show('setup');
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
