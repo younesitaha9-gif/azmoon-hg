@@ -149,12 +149,12 @@ $('#addq').onclick=()=>{
  const q={id:Date.now(),lesson:$('#fl').value,topic:$('#ft').value,q:$('#fq').value.trim(),o,a:+$('#fa').value,e:$('#fe').value.trim(),src:$('#fs').value.trim()};
  if(!q.lesson||!q.topic||!q.q||o.length<2||q.a>=o.length)return alert('درس، مبحث، سؤال و حداقل دو گزینه (با پاسخ معتبر) لازم است.');
  bank.push(q);sb();['fq','o0','o1','o2','o3','fe'].forEach(i=>$('#'+i).value='');rBank();alert('افزوده شد ✅')};
-function importJSON(txt){try{const a=JSON.parse(txt);if(!Array.isArray(a))throw 0;let n=0,u=0;const mp=new Map(bank.map(y=>[y.q,y]));
+function importJSON(txt){try{txt=String(txt).replace(/^\uFEFF/,'').trim();let a=JSON.parse(txt);if(!Array.isArray(a)&&a&&Array.isArray(a.bank))a=a.bank;if(!Array.isArray(a))throw new Error('فایل آرایهٔ سؤال نیست');let n=0,u=0;const mp=new Map(bank.map(y=>[y.q,y]));
  a.forEach(x=>{if(!(x.lesson&&x.topic&&x.q&&Array.isArray(x.o)&&x.o.length>=2&&Number.isInteger(x.a)&&x.a<x.o.length))return;
   const ex=mp.get(x.q);
   if(ex){Object.assign(ex,{lesson:x.lesson,topic:x.topic,o:x.o,a:x.a,e:x.e||ex.e});u++}
   else{const y={id:Date.now()+n,lesson:x.lesson,topic:x.topic,q:x.q,o:x.o,a:x.a,e:x.e||'',src:x.src||''};bank.push(y);mp.set(y.q,y);n++}});
- sb();rBank();alert(n+' سؤال جدید اضافه و '+u+' سؤال به‌روزرسانی شد.')}catch(e){alert('فرمت JSON معتبر نیست.')}}
+ sb();rBank();alert(n+' سؤال جدید اضافه و '+u+' سؤال به‌روزرسانی شد.')}catch(e){alert('خطا: '+e.message+'\nطول فایل: '+String(txt).length+'\nشروع فایل: '+String(txt).slice(0,60))}}
 $('#imp').onclick=()=>importJSON($('#js').value);
 $('#jf').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{importJSON(r.result);e.target.value=''};r.readAsText(f)};
 $('#exp').onclick=()=>{$('#js').value=JSON.stringify(bank,null,1)};
