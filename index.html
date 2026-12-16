@@ -53,7 +53,7 @@ label.t{display:block;padding:7px;border-radius:10px;background:#ffffff10;margin
 <div class="box"><h2>وارد/خارج‌کردن</h2>
 <input type="file" id="jf" accept=".json,application/json">
 <textarea id="js" placeholder="یا JSON را اینجا بچسبانید"></textarea>
-<div class="row"><button class="b y" id="imp">وارد کردن</button><button class="b g" id="exp">خروجی گرفتن</button></div></div>
+<div class="row"><button class="b y" id="imp">وارد کردن</button><button class="b g" id="exp">خروجی گرفتن</button></div><button class="b r" id="delauto">🗑 حذف سؤال‌های ساده (تولید برنامه‌ای)</button></div>
 <div class="box"><h2>سؤال‌های موجود (<span id="nq"></span>)</h2>
 <div class="row"><select id="bfl"></select><input id="bq" placeholder="جستجو"></div><div id="blist"></div></div></section>
 
@@ -157,6 +157,7 @@ function importJSON(txt){try{txt=String(txt).replace(/^\uFEFF/,'').trim();let a=
  sb();rBank();alert(n+' سؤال جدید اضافه و '+u+' سؤال به‌روزرسانی شد.')}catch(e){alert('خطا: '+e.message+'\nطول فایل: '+String(txt).length+'\nشروع فایل: '+String(txt).slice(0,60))}}
 $('#imp').onclick=()=>importJSON($('#js').value);
 $('#jf').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{importJSON(r.result);e.target.value=''};r.readAsText(f)};
+$('#delauto').onclick=()=>{const f=q=>(q.src||'').startsWith('تولید برنامه‌ای');const n=bank.filter(f).length;if(n&&confirm(n+' سؤال ساده حذف شود؟')){bank=bank.filter(q=>!f(q));sb();rBank()}};
 $('#exp').onclick=()=>{$('#js').value=JSON.stringify(bank,null,1)};
 function bars(id,lab,val,col){const c=$('#'+id),r=devicePixelRatio||1,w=c.clientWidth||300,h=160;c.width=w*r;c.height=h*r;const x=c.getContext('2d');x.scale(r,r);x.clearRect(0,0,w,h);
  const m=Math.max(...val,1),n=Math.max(val.length,1),bw=w/n;x.font='11px sans-serif';x.textAlign='center';
